@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certify – Student Login</title>
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 15% 60%, rgba(255,120,0,0.15), transparent 45%),
+    radial-gradient(circle at 85% 40%, rgba(255,120,0,0.08), transparent 45%),
+    #0a0a0a;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topbar {
+  width: 100%;
+  padding: 22px 50px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: white;
+}
+
+.brand span { color: #ff7a18; }
+
+.split {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.logo-img {
+  width: 90%;
+  max-width: 520px;
+  height: auto;
+  object-fit: contain;
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  padding: 46px 40px 36px;
+  backdrop-filter: blur(12px);
+}
+
+.login-card h2 {
+  text-align: center;
+  font-size: 16px;
+  letter-spacing: 4px;
+  margin-bottom: 32px;
+  color: rgba(255,255,255,0.7);
+}
+
+input {
+  width: 100%;
+  padding: 15px 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 9px;
+  background: rgba(255,255,255,0.04);
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus { border-color: #ff7a18; }
+input::placeholder { color: rgba(255,255,255,0.3); }
+
+.captcha-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.captcha-display {
+  background: rgba(255,122,24,0.1);
+  border: 1px solid rgba(255,122,24,0.3);
+  padding: 15px 16px;
+  border-radius: 9px;
+  letter-spacing: 5px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #ff7a18;
+  white-space: nowrap;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.captcha-row input {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  background: #ff7a18;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 6px;
+}
+
+.login-btn:hover  { background: #e06800; }
+.login-btn:active { transform: scale(0.98); }
+
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 24px 0;
+}
+
+.create-account {
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+}
+
+.create-account a {
+  color: #ff7a18;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.create-account a:hover { text-decoration: underline; }
+
+.footer {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 1px;
+}
+
+.footer span { color: rgba(255,122,24,0.6); }
+
+@media (max-width: 700px) {
+  body { overflow-y: auto; }
+  .split { flex-direction: column; overflow: visible; }
+  .left { flex: none; height: 25vh; padding: 20px; }
+  .logo-img { width: auto; max-width: 100%; height: 100%; object-fit: contain; }
+  .right { flex: none; min-height: 75vh; padding: 24px 20px 30px; align-items: flex-start; justify-content: center; }
+  .login-card { max-width: 100%; padding: 32px 24px 28px; }
+  .topbar { padding: 16px 24px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">CERTIF<span>Y</span></div>
+</div>
+
+<div class="split">
+
+  <div class="left">
+    <img class="logo-img" src="logo.png" alt="Certify Logo">
+  </div>
+
+  <div class="right">
+    <div class="login-card">
+
+      <h2>STUDENT LOGIN</h2>
+
+      <form id="loginForm">
+        <input type="text" placeholder="Username" required>
+        <input type="password" placeholder="Password" required>
+
+        <div class="captcha-row">
+          <div class="captcha-display" id="captchaDisplay"></div>
+          <input type="text" placeholder="Enter CAPTCHA" required>
+        </div>
+
+        <button class="login-btn" type="submit">Login</button>
+      </form>
+
+      <div class="divider"></div>
+
+      <div class="create-account">
+        New user? <a href="register-scholar.html">Create Account</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <span>Unexplored Media Groups</span> &copy; 2026
+</div>
+
+<script>
+  const captchaDisplay = document.getElementById("captchaDisplay");
+  const loginForm = document.getElementById("loginForm");
+
+  // 1. Generate the CAPTCHA
+  function generateCaptcha() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let cap = "";
+    for (let j = 0; j < 6; j++) {
+      cap += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    captchaDisplay.innerText = cap;
+  }
+
+  // 2. Handle Login Logic
+  loginForm.addEventListener("submit", function(e) {
+    e.preventDefault(); // Stop page from refreshing
+
+    // Get input values (using querySelector based on order/type)
+    const usernameInput = loginForm.querySelector('input[type="text"]').value;
+    const passwordInput = loginForm.querySelector('input[type="password"]').value;
+    const captchaInput = loginForm.querySelector('.captcha-row input').value;
+    const actualCaptcha = captchaDisplay.innerText;
+
+    // 3. Validate Credentials and CAPTCHA
+    if (usernameInput === "username" && passwordInput === "password") {
+      if (captchaInput === actualCaptcha) {
+        // Success! Redirect to the core page
+        window.location.href = "stucore.html";
+      } else {
+        alert("Invalid CAPTCHA. Please try again.");
+        generateCaptcha(); // Refresh captcha on failure
+      }
+    } else {
+      alert("Incorrect Username or Password.");
+    }
+  });
+
+  // Run on load
+  generateCaptcha();
+</script>
+</body>
+</html>

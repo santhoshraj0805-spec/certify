@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certify – Scholar Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --orange:#ff7a18; --orange-deep:#e05a00; --text:#1a0a00; --muted:#7a4a20; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; font-family:'Outfit',sans-serif; }
+body {
+  min-height:100vh; display:flex; flex-direction:column;
+  background:linear-gradient(145deg,#fff4ec,#ffd8b0,#ff9a40);
+  color:var(--text); position:relative; overflow-x:hidden;
+}
+.bg-blob { position:fixed;border-radius:50%;filter:blur(80px);opacity:0.4;pointer-events:none;z-index:0;animation:drift 12s ease-in-out infinite alternate; }
+.bg-blob-1 { width:520px;height:520px;background:radial-gradient(circle,rgba(255,90,0,0.5),transparent 70%);top:-120px;left:-120px; }
+.bg-blob-2 { width:440px;height:440px;background:radial-gradient(circle,rgba(255,160,40,0.5),transparent 70%);bottom:-80px;right:-80px;animation-delay:3s; }
+.bg-blob-3 { width:300px;height:300px;background:radial-gradient(circle,rgba(255,200,100,0.55),transparent 70%);top:38%;left:44%;animation-delay:6s; }
+@keyframes drift { 0%{transform:translate(0,0) scale(1);}50%{transform:translate(28px,18px) scale(1.06);}100%{transform:translate(-18px,36px) scale(0.95);} }
+body::before { content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,80,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(200,80,0,0.05) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0; }
+body::after { content:'';position:fixed;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,0.15) 50%,transparent 70%);background-size:200% 200%;animation:shimmer 8s ease-in-out infinite;pointer-events:none;z-index:0; }
+@keyframes shimmer { 0%{background-position:200% 0;}100%{background-position:-200% 0;} }
+.header { position:relative;z-index:100;width:100%;padding:18px 48px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,244,236,0.7);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,180,80,0.25); }
+.brand-center { display:flex;align-items:center;gap:10px; }
+.brand-logo { width:34px;height:34px;object-fit:contain; }
+.brand-name { font-size:22px;font-weight:800;letter-spacing:6px;color:var(--text); }
+.brand-name span { color:var(--orange); }
+.main { flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px 80px;position:relative;z-index:10; }
+.card { width:100%;max-width:460px;background:rgba(255,255,255,0.55);border:1px solid rgba(255,200,140,0.6);border-radius:24px;padding:38px 34px 30px;backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(180,60,0,0.15),inset 0 1px 0 rgba(255,255,255,0.9);animation:fadeUp 0.6s both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);} }
+.card-head { display:flex;align-items:center;gap:12px;margin-bottom:20px; }
+.card-icon { width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg,#ff7a18,#e05a00);box-shadow:0 6px 16px rgba(255,100,0,0.3); }
+.card-title { font-size:17px;font-weight:800;letter-spacing:2px;color:var(--text);text-transform:uppercase; }
+.card-sub { font-size:11px;color:var(--muted);margin-top:2px; }
+.divider { height:1px;background:rgba(180,80,0,0.1);margin-bottom:18px; }
+.form-group { margin-bottom:13px; }
+.form-group label { display:block;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:5px; }
+input { width:100%;padding:12px 14px;border:1.5px solid rgba(0,0,0,0.1);border-radius:10px;background:rgba(255,255,255,0.8);font-family:'Outfit',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color 0.2s,box-shadow 0.2s,transform 0.1s; }
+input:focus { border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,24,0.1);transform:scale(1.01); }
+input::placeholder { color:#bbb; }
+.reg-btn { width:100%;padding:14px;margin-top:18px;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;color:white;cursor:pointer;background:linear-gradient(135deg,#ff7a18,#e05a00);box-shadow:0 6px 20px rgba(255,100,0,0.35);position:relative;overflow:hidden;transition:all 0.25s; }
+.reg-btn::after { content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,0.2) 60%,transparent 80%);transform:translateX(-100%);transition:transform 0.4s; }
+.reg-btn:hover::after { transform:translateX(100%); }
+.reg-btn:hover { transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,100,0,0.45); }
+.reg-btn:active { transform:scale(0.97); }
+.login-link { text-align:center;font-size:12px;color:var(--muted);margin-top:14px; }
+.login-link a { color:var(--orange);font-weight:700;text-decoration:none; }
+.login-link a:hover { text-decoration:underline; }
+.footer { flex-shrink:0;text-align:center;padding:12px 20px;font-size:11px;color:rgba(0,0,0,0.3);letter-spacing:1px;position:relative;z-index:10;background:rgba(255,244,236,0.6);backdrop-filter:blur(10px);border-top:1px solid rgba(255,180,80,0.2); }
+.footer span { color:var(--orange);font-weight:600; }
+</style>
+</head>
+<body>
+<div class="bg-blob bg-blob-1"></div>
+<div class="bg-blob bg-blob-2"></div>
+<div class="bg-blob bg-blob-3"></div>
+<header class="header">
+  <div class="brand-center">
+    <img class="brand-logo" src="logo.png" alt="Logo">
+    <div class="brand-name">CERTIF<span>Y</span></div>
+  </div>
+</header>
+<div class="main">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">🎓</div>
+      <div>
+        <div class="card-title">Scholar</div>
+        <div class="card-sub">Student registration</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="form-group"><label>Full Name</label><input type="text" placeholder="Enter your full name"></div>
+    <div class="form-group"><label>Student ID</label><input type="text" placeholder="e.g. STU-2026-0001"></div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="student@college.edu"></div>
+    <div class="form-group"><label>Password</label><input type="password" placeholder="Create a password"></div>
+    <button class="reg-btn">Register as Scholar</button>
+    <div class="login-link">Have an account? <a href="studentlog.html">Login</a></div>
+  </div>
+</div>
+<footer class="footer"><span>Unexplored Media Groups</span> &copy; 2026</footer>
+</body>
+</html>
